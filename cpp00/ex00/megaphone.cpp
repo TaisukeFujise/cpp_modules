@@ -1,26 +1,17 @@
-#include <iostream>
-#include <string>
 #include <cctype>
+#include <cstring>
+#include <iostream>
 
-std::string to_upper_string(std::string str)
-{
-	std::string res;
-
-	for (char c : str)
-		res += std::toupper(c);
-	return (res);
-}
-
-int main(int argc, char *argv[])
-{
-	std::string message;
-
-	if (argc < 2)
-		message = "* LOUD AND UNBEARABLE FEEDBACK NOISE *";
-	else
-	{
-		for (int i = 1; i < argc; i++)
-			message += to_upper_string(std::string(argv[i]));
-	}
-	std::cout << message << std::endl;
+int main(int ac, char **av) {
+  if (ac < 2) {
+    std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *" << std::endl;
+    return (1);
+  }
+  for (int i = 1; i < ac; ++i) {
+    for (size_t j = 0; j < std::strlen(av[i]); ++j) {
+      std::cout << std::toupper(static_cast<unsigned char>(av[i][j]));
+    }
+  }
+  std::cout << std::endl;
+  return 0;
 }
